@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/coverage
+**/*.test.ts
+**/testing
+.env
+*.log
+docs
+Dockerfile
+.dockerignore
