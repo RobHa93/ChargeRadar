@@ -13,8 +13,6 @@ const DATA_ATTRIBUTION =
 const SELECTED_MIN_ZOOM = 15;
 // SVG attributes set by Leaflet do not resolve CSS variables; same value as --color-petrol.
 const PETROL = '#0e5e6f';
-/** The swisstopo grey map is dense at city zoom levels; fading it lets the status markers stand out. */
-const TILE_OPACITY = 0.55;
 
 interface StationMapProps {
   center: Coordinates;
@@ -55,7 +53,6 @@ export function StationMap({
         url={tiles.url}
         attribution={`${tiles.attribution} | ${DATA_ATTRIBUTION}`}
         maxZoom={tiles.maxZoom}
-        opacity={TILE_OPACITY}
       />
       <Circle
         center={[center.lat, center.lng]}

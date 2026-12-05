@@ -31,14 +31,14 @@ const envSchema = z.object({
   TILE_URL: z
     .string()
     .default(
-      'https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',
+      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     ),
   TILE_ATTRIBUTION: z
     .string()
     .default(
-      '&copy; <a href="https://www.swisstopo.admin.ch/" target="_blank" rel="noopener">swisstopo</a>',
+      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende',
     ),
-  TILE_MAX_ZOOM: z.coerce.number().int().min(1).max(22).default(18),
+  TILE_MAX_ZOOM: z.coerce.number().int().min(1).max(22).default(19),
 });
 
 export type Config = z.infer<typeof envSchema>;

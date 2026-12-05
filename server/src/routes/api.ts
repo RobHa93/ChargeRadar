@@ -54,7 +54,8 @@ export function createApiRouter({ config, stations, geocoding }: Dependencies): 
         maxZoom: config.TILE_MAX_ZOOM,
       },
     };
-    res.set('Cache-Control', 'public, max-age=3600').json(body);
+    // Revalidated via ETag, so a changed TILE_URL reaches browsers immediately.
+    res.set('Cache-Control', 'no-cache').json(body);
   });
 
   router.get('/locations', async (req, res) => {

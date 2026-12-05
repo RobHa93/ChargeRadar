@@ -112,7 +112,7 @@ Alle Werte sind optional, die Defaults stehen in [.env.example](.env.example).
 | `GEOCODING_TTL_SECONDS` | `86400` | Cache Ortssuche (24 h) |
 | `UPSTREAM_TIMEOUT_MS` | `30000` | Timeout für externe Requests |
 | `RATE_LIMIT_PER_MINUTE` | `120` | Requests pro Minute und IP auf `/api` |
-| `TILE_URL`, `TILE_ATTRIBUTION`, `TILE_MAX_ZOOM` | swisstopo Landeskarte grau | Kartenbasis |
+| `TILE_URL`, `TILE_ATTRIBUTION`, `TILE_MAX_ZOOM` | OpenStreetMap | Kartenbasis |
 | `OICP_DATA_URL`, `OICP_STATUS_URL`, `OCPI_BASE_URL`, `GEOCODING_URL` | offizielle URLs | Datenquellen |
 
 Ungültige Werte führen zu einem Abbruch beim Start, mit einer Meldung, welche Variable falsch ist.
@@ -122,7 +122,8 @@ Ungültige Werte führen zu einem Abbruch beim Start, mit einer Meldung, welche 
 | Quelle | Bedingungen |
 |---|---|
 | [Bundesamt für Energie BFE, ich-tanke-strom.ch](https://github.com/SFOE/ichtankestrom_Documentation) | Open Data. Quellenangabe Pflicht. Für kommerzielle Nutzung ist eine Bewilligung des BFE nötig (ich-tanke-strom@bfe.admin.ch). |
-| [swisstopo / geo.admin.ch](https://www.geo.admin.ch/en/general-terms-of-use-fsdi) (Karte, Ortssuche) | Kostenlos im Rahmen von Fair Use. Quellenangabe «© swisstopo». |
+| [swisstopo / geo.admin.ch](https://www.geo.admin.ch/en/general-terms-of-use-fsdi) (Ortssuche) | Kostenlos im Rahmen von Fair Use. Quellenangabe «© swisstopo». |
+| [OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/) (Karte) | Kostenlos bei geringem Traffic gemäss Tile Usage Policy, kein API-Key. Quellenangabe «© OpenStreetMap-Mitwirkende». |
 
 Die Quellenangaben stehen in der App auf der Startseite, in der Ergebnisliste und in der Karte.
 

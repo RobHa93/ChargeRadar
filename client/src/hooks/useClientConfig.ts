@@ -5,9 +5,9 @@ import { useAsync } from './useAsync';
 /** Used until /api/config answers, and if it fails: the server default. */
 export const DEFAULT_CLIENT_CONFIG: ClientConfig = {
   tiles: {
-    url: 'https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     attribution:
-      '&copy; <a href="https://www.swisstopo.admin.ch/" target="_blank" rel="noopener">swisstopo</a>',
+      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende',
     maxZoom: 18,
   },
 };

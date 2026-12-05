@@ -17,6 +17,12 @@ interface Services {
   geocoding: GeocodingService;
 }
 
+/** CSP source for the tile host; a `{s}` subdomain placeholder becomes a wildcard. */
+function tileOrigin(tileUrl: string): string {
+  const { protocol, host } = new URL(tileUrl.replace('{s}', 'a').replace(/[{}]/g, ''));
+  return `${protocol}//${tileUrl.includes('{s}.') ? host.replace(/^a./, '*.') : host}`;
+}
+
 export function createApp(config: Config, services: Services) {
   const app = express();
   app.disable('x-powered-by');
@@ -26,11 +32,13 @@ export function createApp(config: Config, services: Services) {
     helmet({
       contentSecurityPolicy: {
         directives: {
-          'img-src': ["'self'", 'data:', new URL(config.TILE_URL.replace(/[{}]/g, '')).origin],
+          'img-src': ["'self'", 'data:', tileOrigin(config.TILE_URL)],
           // TLS is terminated by the reverse proxy; upgrading would break plain-HTTP setups.
           'upgrade-insecure-requests': null,
         },
       },
+      // OpenStreetMap tile servers reject requests without a Referer.
+      referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
     }),
   );
   app.use(compression());
